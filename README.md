@@ -1,201 +1,61 @@
-📦 Sistema de Gestión de Productos
+# 📦 Sistema de Gestión de Productos
 
-📋 Descripción
+Sistema de gestión de productos desarrollado en **C++**, como práctica de programación procedural.
 
-Este proyecto consiste en un sistema de gestión de productos desarrollado como práctica de programación procedural.
+El proyecto permite administrar un catálogo de productos mediante archivos binarios, incorporando operaciones de carga, consulta, eliminación, actualización y ordenamiento de registros.
 
-El programa permite administrar un catálogo de productos mediante un archivo binario, ofreciendo funcionalidades para agregar, visualizar, eliminar y actualizar productos.
+Además, realiza conversiones de precios desde pesos chilenos a pesos argentinos, aplicando un porcentaje adicional sobre el precio de costo.
 
-Además, incorpora un sistema de conversión de precios desde moneda chilena a pesos argentinos, aplicando un porcentaje adicional sobre el precio de costo.
+---
 
-Los productos se almacenan en un archivo binario (LASHORACIAS.dat), permitiendo conservar la información entre ejecuciones del programa.
+## ⚙️ Funcionalidades
 
-⚙️ Funcionalidades
+El programa cuenta con un menú principal que permite realizar las siguientes operaciones:
 
-El sistema cuenta con un menú principal que permite realizar las siguientes operaciones:
+| Opción | Funcionalidad | Descripción |
+|:---:|---|---|
+| 1 | Agregar productos | Permite ingresar nuevos productos al archivo. |
+| 2 | Ver productos | Muestra los productos almacenados. |
+| 3 | Eliminar productos | Elimina productos mediante su ID. |
+| 4 | Actualizar productos | Modifica el precio y el porcentaje de ganancia. |
+| 5 | Salir | Finaliza la ejecución del programa. |
 
-1. Agregar productos
+## 💰 Conversión de precios
 
-Permite ingresar nuevos productos solicitando los siguientes datos:
+El sistema realiza automáticamente la conversión de precios utilizando un factor definido mediante una constante.
 
-ID del producto.
-
-Nombre del producto.
-
-Precio en moneda chilena.
-
-Porcentaje de ganancia.
-
-El sistema calcula automáticamente:
-
-Precio de costo: conversión del precio chileno a pesos argentinos.
-
-Precio total: precio de costo más el porcentaje de ganancia.
-
-Los productos se almacenan en un archivo binario.
-
-2. Ver productos
-
-Permite visualizar todos los productos almacenados en el archivo.
-
-Se muestran los siguientes datos:
-
-Código del producto.
-
-Nombre.
-
-Precio de costo.
-
-Precio total.
-
-3. Eliminar productos
-
-Permite eliminar un producto mediante su código identificador (ID).
-
-Para realizar esta operación se utiliza un archivo auxiliar:
-
-Se abre el archivo original en modo lectura.
-
-Se leen los registros uno por uno.
-
-Se copian al archivo auxiliar todos los productos cuyo ID sea diferente al solicitado.
-
-Si se encuentra el producto, se elimina el archivo original.
-
-Se renombra el archivo auxiliar con el nombre del archivo original.
-
-4. Actualizar productos
-
-Permite modificar el precio y el porcentaje de ganancia de un producto existente.
-
-El usuario ingresa el ID del producto y los nuevos valores.
-
-El programa:
-
-Busca el producto dentro del archivo.
-
-Actualiza el precio y el porcentaje.
-
-Recalcula automáticamente el precio de costo y el precio total.
-
-Sobrescribe el registro actualizado en el archivo original.
-
-💰 Conversión de precios
-
-El programa utiliza un factor de conversión definido mediante una constante:
-
+```cpp
 #define A 1.70
+```
 
-El cálculo se realiza de la siguiente manera:
+**Cálculos realizados:**
 
-Precio de costo:
+- **Precio de costo:** precio chileno × factor de conversión.
+- **Precio total:** precio de costo + porcentaje de ganancia.
 
-Precio de costo = Precio chileno × 1.70
+El factor de conversión puede modificarse desde el código fuente.
 
-Precio total:
+## 🔄 Ordenamiento de productos
 
-Precio total = Precio de costo + (Precio de costo × Porcentaje / 100)
+Cada vez que se agregan productos, el sistema ejecuta un proceso de ordenamiento.
 
-El factor de conversión puede modificarse desde la constante A.
+Se utiliza el algoritmo **Bubble Sort optimizado**, organizando los productos de menor a mayor según su ID.
 
-🧠 Conceptos de programación aplicados
+El procedimiento incluye:
 
-Durante el desarrollo se utilizan diferentes conceptos de programación procedural:
+1. Apertura del archivo binario.
+2. Obtención de la cantidad de registros mediante `fseek()` y `ftell()`.
+3. Reserva dinámica de memoria mediante `malloc()`.
+4. Lectura de los registros con `fread()`.
+5. Ordenamiento de los productos.
+6. Escritura de los registros ordenados con `fwrite()`.
+7. Liberación de memoria mediante `free()`.
 
-Concepto
+## 🗂️ Estructura de datos
 
-Aplicación
+El proyecto utiliza un registro denominado `Producto`:
 
-Estructuras (struct)
-
-Definición del registro Producto.
-
-Funciones
-
-Modularización del programa.
-
-Parámetros por referencia
-
-Modificación de variables y registros.
-
-Archivos binarios
-
-Almacenamiento persistente de productos.
-
-fopen()
-
-Apertura de archivos.
-
-fread()
-
-Lectura de registros.
-
-fwrite()
-
-Escritura de registros.
-
-fseek()
-
-Desplazamiento dentro del archivo.
-
-ftell()
-
-Obtención de la posición actual del archivo.
-
-rewind()
-
-Regreso al inicio del archivo.
-
-remove()
-
-Eliminación de archivos.
-
-rename()
-
-Cambio de nombre de archivos.
-
-malloc()
-
-Reserva dinámica de memoria para el ordenamiento.
-
-free()
-
-Liberación de memoria dinámica.
-
-Ordenamiento Burbuja
-
-Ordenamiento de productos por ID.
-
-strcmp() / strcspn()
-
-Funciones de manipulación de cadenas (esta última se utiliza para limpiar el salto de línea).
-
-🔢 Ordenamiento de productos
-
-Cada vez que se agregan productos, el sistema ejecuta una función de ordenamiento.
-
-Se utiliza el algoritmo Bubble Sort (ordenamiento burbuja) con una optimización mediante una variable de control y una cota de recorrido.
-
-El procedimiento es:
-
-Se abre el archivo binario.
-
-Se calcula la cantidad de registros utilizando fseek() y ftell().
-
-Se reserva memoria dinámica para almacenar los productos.
-
-Se leen todos los registros del archivo.
-
-Se ordenan de menor a mayor según su ID.
-
-Se sobrescribe el archivo original con los registros ordenados.
-
-Se libera la memoria dinámica.
-
-🗂️ Estructura del registro
-
-El sistema utiliza la siguiente estructura:
-
+```cpp
 typedef struct {
     int idProducto;
     char nombre_producto[60];
@@ -204,105 +64,109 @@ typedef struct {
     float precio_total;
     float porcentaje;
 } Producto;
+```
 
-Descripción de los campos
+| Campo | Descripción |
+|---|---|
+| `idProducto` | Identificador del producto. |
+| `nombre_producto` | Nombre del producto. |
+| `precio` | Precio original en pesos chilenos. |
+| `precio_costo` | Precio convertido a pesos argentinos. |
+| `precio_total` | Precio final con el porcentaje adicional. |
+| `porcentaje` | Porcentaje de ganancia aplicado. |
 
-Campo
+## 💾 Archivos binarios
 
-Tipo
+La información se almacena utilizando archivos binarios, permitiendo conservar los registros entre ejecuciones.
 
-Descripción
+| Archivo | Función |
+|---|---|
+| `LASHORACIAS.dat` | Almacena los productos. |
+| `LASHORACIASACT.dat` | Archivo auxiliar utilizado durante la eliminación de registros. |
 
-idProducto
+### Operaciones con archivos
 
-int
+Se utilizan las siguientes funciones:
 
-Identificador único del producto.
+- `fopen()`: apertura de archivos.
+- `fread()`: lectura de registros.
+- `fwrite()`: escritura de registros.
+- `fseek()`: desplazamiento dentro del archivo.
+- `ftell()`: obtención de la posición actual.
+- `rewind()`: regreso al inicio del archivo.
+- `fclose()`: cierre de archivos.
+- `remove()`: eliminación de archivos.
+- `rename()`: cambio de nombre de archivos.
 
-nombre_producto
+## 🛠️ Tecnologías y conceptos aplicados
 
-char[60]
+**Lenguaje:** C++
 
-Nombre del producto.
+**Bibliotecas utilizadas:**
+- `stdio.h`
+- `stdlib.h`
+- `string.h`
 
-precio
+**Conceptos de programación:**
 
-float
+- Programación procedural.
+- Modularización mediante funciones.
+- Estructuras (`struct`).
+- Parámetros por referencia.
+- Manejo de archivos binarios.
+- Memoria dinámica.
+- Algoritmos de ordenamiento.
+- Manipulación de registros.
 
-Precio original en moneda chilena.
+## ▶️ Instalación y ejecución
 
-precio_costo
+### Requisitos
 
-float
+- Compilador compatible con C++ (G++).
+- Git (opcional, para clonar el repositorio).
 
-Precio convertido a pesos argentinos.
+### Clonar el repositorio
 
-precio_total
+```bash
+git clone https://github.com/arissyacante123/Carga-de-productos.git
+```
 
-float
+### Compilar
 
-Precio final con porcentaje adicional.
+```bash
+g++ Productos.cpp -o Productos
+```
 
-porcentaje
+### Ejecutar
 
-float
+**Windows:**
+```bash
+Productos.exe
+```
 
-Porcentaje de ganancia aplicado.
+**Linux:**
+```bash
+./Productos
+```
 
-💾 Archivos utilizados
+## 🚀 Posibles mejoras
 
-El programa trabaja con dos archivos binarios:
+- Validación de códigos de productos duplicados.
+- Control de valores ingresados.
+- Búsqueda de productos por nombre.
+- Incorporación de reportes y estadísticas.
+- Configuración del tipo de cambio.
+- Mejoras en el manejo de errores de archivos.
 
-LASHORACIAS.dat: archivo principal donde se almacenan los productos.
+---
 
-LASHORACIASACT.dat: archivo auxiliar utilizado durante la eliminación de registros.
+## 👨‍💻 Autor
 
-🛠️ Tecnologías utilizadas
+**Arístides Yacante**
 
-Lenguaje: C++ (el código utiliza referencias mediante &).
+Estudiante de Ciencias de la Computación.
 
-Biblioteca estándar de entrada y salida: stdio.h.
+Proyecto desarrollado con fines educativos para aplicar conceptos de programación procedural, estructuras de datos y manejo de archivos binarios.
 
-Biblioteca de manipulación de cadenas: string.h.
-
-Biblioteca de gestión de memoria dinámica: stdlib.h.
-
-Almacenamiento mediante archivos binarios.
-
-▶️ Ejecución del programa
-
-Para compilar el programa se puede utilizar un compilador compatible con C++.
-
-Por ejemplo, utilizando GCC/G++:
-
-g++ main.cpp -o gestion_productos
-
-Para ejecutar:
-
-Windows:
-
-gestion_productos.exe
-
-Linux:
-
-./gestion_productos
-
-🚀 Posibles mejoras futuras
-
-Validación de códigos duplicados.
-
-Control de valores negativos en precios y porcentajes.
-
-Incorporación de búsqueda de productos por nombre.
-
-Incorporación de reportes de productos.
-
-Actualización del tipo de cambio mediante un valor configurable.
-
-Mejoras en el manejo de errores de archivos.
-
-👨‍💻 Autor
-
-Proyecto desarrollado como práctica de programación procedural, aplicando estructuras, modularización, archivos binarios, ordenamiento y manipulación de registros.
-
-Estado del proyecto: En desarrollo.
+---
+**Estado:** En desarrollo.
