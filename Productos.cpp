@@ -1,11 +1,11 @@
 #include<stdio.h>
 #include<string.h>
 #include<stdlib.h>
-#define A 1.70 //Precio chileno a moneda Arg
+#define A 1.8 //Precio chileno a moneda Arg
 
 
 typedef struct{
-    int idProducto;
+    long long idProducto;
     char nombre_producto[60];
     float precio,precio_costo,precio_total,porcentaje;
 }Producto;
@@ -18,9 +18,9 @@ void ordenamiento();
 void ordenar(Producto a[],long cant);
 void muestra();
 void eliminar();
-void buscarCodigoEliminar(int id,int &encontrado);
+void buscarCodigoEliminar(long long id,int &encontrado);
 void actualizar();
-void buscarCod(int id,float precio,float por,int &bandera);
+void buscarCod(long long id,float precio,float por,int &bandera);
 
 int main(){
     int opcion;
@@ -130,7 +130,7 @@ void agregarPro(Producto a,FILE *fp){
     char condicion;
     do{
         printf("  PRODUCTO NUEVO\n");
-        printf("Ingrese id del producto: ");scanf("%i", &a.idProducto);
+        printf("Ingrese id del producto: ");scanf("%lld", &a.idProducto);
         while(getchar() != '\n');
         printf("Ingrese nombre del producto: ");fgets(a.nombre_producto,sizeof(a.nombre_producto),stdin);a.nombre_producto[strcspn(a.nombre_producto, "\n")]='\0';
         printf("Ingrese precio chileno: ");scanf("%f",&a.precio);
@@ -167,17 +167,18 @@ void muestra(){
     printf("--------------------------------------------------------------------------------------------------------\n");
 
     while(fread(&a,sizeof(Producto),1,fp)==1){
-        printf("%-30i %-30s $%-30.2f $%-30.2f\n",a.idProducto,a.nombre_producto,a.precio_costo,a.precio_total);
+        printf("%-30lld %-30s $%-30.2f $%-30.2f\n",a.idProducto,a.nombre_producto,a.precio_costo,a.precio_total);
     }
     printf("--------------------------------------------------------------------------------------------------------\n\n");
     fclose(fp);
 }
 
 void eliminar(){
-    int id,encontrado=0;
+    int encontrado=0;
+    long long id;
 
     printf("Ingrese codigo que desea eliminar: ");
-    scanf("%i",&id);
+    scanf("%ld",&id);
 
     buscarCodigoEliminar(id,encontrado);
     if(encontrado!=1){
@@ -188,7 +189,7 @@ void eliminar(){
     }
 }
 
-void buscarCodigoEliminar(int id,int &encontrado){
+void buscarCodigoEliminar(long long id,int &encontrado){
     Producto a;
     FILE *fp,*fp1;
 
@@ -227,11 +228,12 @@ void buscarCodigoEliminar(int id,int &encontrado){
     }
 }
 void actualizar(){
-    int id,bandera=0;
+    int bandera=0;
+    long long id;
     float precio,por;
 
     printf("Ingrese codigo a actualizar: ");
-    scanf("%i",&id);
+    scanf("%lld",&id);
     printf("Ingrese precio nuevo y porcentaje nuevo: ");
     scanf("%f %f",&precio,&por);
 
@@ -244,7 +246,7 @@ void actualizar(){
         printf("\nPRODUCTO ACTUALIZADO\n\n");
     }
 }
-void buscarCod(int id,float precio,float por,int &bandera){
+void buscarCod(long long id,float precio,float por,int &bandera){
     Producto a;
     FILE *fp;
     fp=fopen("LASHORACIAS.dat", "r+b");
